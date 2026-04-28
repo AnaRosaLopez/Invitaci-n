@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación 🚂</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #87CEEB, #ffffff);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: #0d47a1;
+        margin-top: 20px;
+    }
+
+    .card {
+        background: white;
+        width: 300px;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        animation: aparecer 1.5s ease;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .tren {
+        position: absolute;
+        bottom: 50px;
+        left: -300px;
+        font-size: 80px;
+        animation: mover 10s linear infinite;
+        cursor: pointer;
+    }
+
+    @keyframes mover {
+        0% { left: -300px; }
+        100% { left: 100%; }
+    }
+
+    .nubes {
+        position: absolute;
+        top: 20px;
+        font-size: 40px;
+        animation: nubes 30s linear infinite;
+    }
+
+    @keyframes nubes {
+        0% { left: -200px; }
+        100% { left: 100%; }
+    }
+
+    button {
+        background: #25D366;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #1ebe5d;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🚂 ¡Estás Invitado! 🎉</h1>
+
+<div class="card">
+    <h2>Fiesta de Johann</h2>
+    <p>🎂 Cumple 6 años</p>
+    <p>📅 <strong>23 de Mayo</strong></p>
+    <p>⏰ <strong>5:00 PM</strong></p>
+    <p>📍 <strong>Av. Atzala #837, Rincones de Puebla</strong></p>
+    <p>🎈 ¡Te esperamos para divertirnos juntos!</p>
+
+    <button onclick="confirmar()">Confirmar por WhatsApp</button>
+</div>
+
+<div class="nubes">☁️ ☁️ ☁️</div>
+
+<!-- Tren animado -->
+<div class="tren" onclick="sonarTren()">🚂🚃🚃🚃</div>
+
+<!-- Sonido de tren -->
+<audio id="trenSonido">
+    <source src="https://www.soundjay.com/transportation/train-whistle-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function confirmar() {
+    let telefono = "526863948629"; // 🔴 CAMBIA por tu número real
+    let mensaje = "Hola, confirmo asistencia a la fiesta de Johann 🎉";
+    let url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+}
+
+function sonarTren() {
+    document.getElementById("trenSonido").play();
+}
+</script>
+
+</body>
+</html>
